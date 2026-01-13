@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+  <record id="label_sheet_default" model="jaysamuebles.labels.sheet">
+    <field name="name">Default A4 sheet</field>
+    <field name="columns">2</field>
+    <field name="rows">8</field>
+    <field name="label_width">85</field>
+    <field name="label_height">35</field>
+    <field name="margin_top">6</field>
+    <field name="margin_left">6</field>
+    <field name="padding">2</field>
+    <field name="font_name">Eurostile</field>
+    <field name="font_size">10</field>
+    <field name="font_size_title">14</field>
+    <field name="font_size_reference">10</field>
+    <field name="font_size_barcode">10</field>
+    <field name="font_size_qty">10</field>
+    <field name="font_bold_title" eval="True"/>
+  </record>
+
+  <!-- Avery 5434 variant for Mobiliarios -->
+  <record id="label_sheet_avery_5434_mobiliario" model="jaysamuebles.labels.sheet">
+    <field name="name">Avery 5434 - Mobiliarios</field>
+    <field name="page_width">101.6</field>
+    <field name="page_height">152.4</field>
+    <field name="columns">2</field>
+    <field name="rows">5</field>
+    <field name="label_width">38.1</field>
+    <field name="label_height">25.4</field>
+    <field name="margin_top">12.7</field>
+    <field name="margin_left">11.94</field>
+    <field name="margin_right">11.94</field>
+    <field name="margin_bottom">0.0</field>
+    <field name="padding">2</field>
+    <field name="font_name">Eurostile</field>
+    <field name="font_size_title">12</field>
+    <field name="font_size_reference">8</field>
+    <field name="font_size_price">16</field>
+    <field name="font_size_extra">10</field>
+    <field name="spacing_after_title">0.5</field>
+    <field name="spacing_after_reference">0.5</field>
+    <field name="spacing_after_price">0.5</field>
+    <field name="spacing_after_extra">0.5</field>
+    <field name="text_align">center</field>
+    <field name="show_price" eval="True"/>
+    <field name="price_prefix">RD$ </field>
+    <field name="extra_text">+ITBIS</field>
+    <field name="show_barcode" eval="False"/>
+    <field name="show_qty" eval="False"/>
+  </record>
+
+  <!-- Avery 5434 variant for Sillas -->
+  <record id="label_sheet_avery_5434_sillas" model="jaysamuebles.labels.sheet">
+    <field name="name">Avery 5434 - Sillas</field>
+    <field name="page_width">101.6</field>
+    <field name="page_height">152.4</field>
+    <field name="columns">2</field>
+    <field name="rows">5</field>
+    <field name="label_width">38.1</field>
+    <field name="label_height">25.4</field>
+    <field name="margin_top">12.7</field>
+    <field name="margin_left">11.94</field>
+    <field name="margin_right">11.94</field>
+    <field name="margin_bottom">0.0</field>
+    <field name="padding">2</field>
+    <field name="font_name">Eurostile</field>
+    <field name="font_size_title">12</field>
+    <field name="font_size_reference">8</field>
+    <field name="font_size_price">16</field>
+    <field name="font_size_extra">10</field>
+    <field name="spacing_after_title">0.5</field>
+    <field name="spacing_after_reference">0.5</field>
+    <field name="spacing_after_price">0.5</field>
+    <field name="spacing_after_extra">0.5</field>
+    <field name="text_align">center</field>
+    <field name="show_price" eval="True"/>
+    <field name="price_prefix">RD$ </field>
+    <field name="extra_text">+ITBIS</field>
+    <field name="show_barcode" eval="False"/>
+    <field name="show_qty" eval="False"/>
+  </record>
+
+  <!-- Avery 5434: label 1" x 1.5" (25.4 mm x 38.1 mm), sheet 4" x 6" (101.6 mm x 152.4 mm), 2 columns x 5 rows -->
+  <record id="label_sheet_avery_5434" model="jaysamuebles.labels.sheet">
+    <field name="name">Avery 5434 (1" x 1.5")</field>
+    <field name="page_width">101.6</field>
+    <field name="page_height">152.4</field>
+    <field name="columns">2</field>
+    <field name="rows">5</field>
+    <field name="label_width">25.4</field>
+    <field name="label_height">38.1</field>
+    <field name="margin_top">6</field>
+    <field name="margin_left">6</field>
+    <field name="padding">2</field>
+    <field name="font_name">Eurostile</field>
+    <field name="font_size">9</field>
+    <field name="font_size_title">12</field>
+    <field name="font_size_reference">8</field>
+    <field name="font_size_barcode">8</field>
+    <field name="font_size_qty">8</field>
+    <field name="font_bold_title" eval="True"/>
+    
+    <!-- Sillería Style Defaults -->
+    <field name="text_align">center</field>
+    <field name="show_price" eval="True"/>
+    <field name="price_prefix">RD$ </field>
+    <field name="extra_text">+ITBIS</field>
+    <field name="show_barcode" eval="False"/>
+    <field name="show_qty" eval="False"/>
+    <field name="font_size_price">16</field>
+  </record>
+
+  <!-- Dymo sample 1: typical small Dymo label (approx 19 mm x 51 mm), 1 column x 10 rows on a narrow page -->
+  <record id="label_sheet_dymo_small" model="jaysamuebles.labels.sheet">
+    <field name="name">Dymo Small (19 x 51 mm)</field>
+    <field name="page_width">70</field>
+    <field name="page_height">297</field>
+    <field name="columns">1</field>
+    <field name="rows">10</field>
+    <field name="label_width">51</field>
+    <field name="label_height">19</field>
+    <field name="margin_top">5</field>
+    <field name="margin_left">10</field>
+    <field name="padding">1</field>
+    <field name="font_name">Eurostile</field>
+    <field name="font_size">8</field>
+    <field name="font_size_title">10</field>
+    <field name="font_size_reference">7</field>
+    <field name="font_size_barcode">7</field>
+    <field name="font_size_qty">7</field>
+    <field name="font_bold_title" eval="True"/>
+  </record>
+
+  <!-- Dymo sample 2: larger Dymo style (approx 25 x 54 mm), 1 column x 8 rows -->
+  <record id="label_sheet_dymo_medium" model="jaysamuebles.labels.sheet">
+    <field name="name">Dymo Medium (25 x 54 mm)</field>
+    <field name="page_width">80</field>
+    <field name="page_height">297</field>
+    <field name="columns">1</field>
+    <field name="rows">8</field>
+    <field name="label_width">54</field>
+    <field name="label_height">25</field>
+    <field name="margin_top">5</field>
+    <field name="margin_left">10</field>
+    <field name="padding">1</field>
+    <field name="font_name">Arial</field>
+    <field name="font_size">9</field>
+    <field name="font_size_title">11</field>
+    <field name="font_size_reference">8</field>
+    <field name="font_size_barcode">8</field>
+    <field name="font_size_qty">8</field>
+    <field name="font_bold_title" eval="True"/>
+  </record>
+  </data>
+</odoo>
+

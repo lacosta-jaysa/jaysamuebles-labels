@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_labels_report_tree" model="ir.ui.view">
+    <field name="name">jaysamuebles.labels.report.tree</field>
+    <field name="model">jaysamuebles.labels.report</field>
+    <field name="arch" type="xml">
+      <list string="Generated Labels">
+        <field name="name"/>
+        <field name="create_date"/>
+        <field name="copies"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_labels_report_form" model="ir.ui.view">
+    <field name="name">jaysamuebles.labels.report.form</field>
+    <field name="model">jaysamuebles.labels.report</field>
+    <field name="arch" type="xml">
+      <form string="Generated Labels">
+        <header>
+          <button name="action_generate_pdf" type="object" string="Generate Doc" class="oe_highlight"/>
+          <button name="action_download_pdf" type="object" string="Download"/>
+        </header>
+        <group>
+          <field name="name"/>
+          <field name="product_ids"/>
+          <field name="copies"/>
+        </group>
+        <group>
+          <field name="pdf_file" filename="name" widget="download"/>
+        </group>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_jaysamuebles_labels_reports" model="ir.actions.act_window">
+    <field name="name">Generated Labels</field>
+    <field name="res_model">jaysamuebles.labels.report</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html"> <p class="oe_view_nocontent_create">Use <b>New</b> to create a labels PDF.</p> </field>
+  </record>
+
+  <record id="action_jaysamuebles_labels_new" model="ir.actions.act_window">
+    <field name="name">New Label PDF</field>
+    <field name="res_model">jaysamuebles.labels.report</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_labels_report_form"/>
+    <field name="target">current</field>
+    <field name="context">{'default_copies': 1}</field>
+  </record>
+
+  <menuitem id="menu_jaysamuebles_reports" name="Generated PDFs" parent="menu_jaysamuebles_root" action="action_jaysamuebles_labels_reports" sequence="10"/>
+  <menuitem id="menu_new_product_labels" name="New PDF" parent="menu_jaysamuebles_root" action="action_jaysamuebles_labels_new" sequence="20"/>
+</odoo>

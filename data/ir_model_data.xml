@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Ensure external id exists for the labels report model before processing access CSV -->
+  <record id="model_jaysamuebles_labels_report" model="ir.model">
+    <field name="model">jaysamuebles.labels.report</field>
+  </record>
+  <!-- External ID for the product labels report action -->
+  <record id="action_report_product_labels" model="ir.actions.report">
+    <field name="name">Product Labels</field>
+    <field name="model">product.product</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">jaysamuebles_labels.report_product_labels_template</field>
+  </record>
+</odoo>

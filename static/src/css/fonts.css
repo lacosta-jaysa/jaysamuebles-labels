@@ -1,0 +1,13 @@
+@font-face {
+    font-family: 'Eurostile';
+    src: url('/jaysamuebles_labels/static/src/fonts/EUROSTI_0.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Eurostile';
+    src: url('/jaysamuebles_labels/static/src/fonts/EUROSTI_0.TTF') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}

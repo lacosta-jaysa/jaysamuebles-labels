@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="paperformat_product_labels" model="report.paperformat">
+    <field name="name">Jaysa Labels</field>
+    <field name="default" eval="False"/>
+    <field name="format">custom</field>
+    <field name="page_width" eval="101.6"/>
+    <field name="page_height" eval="152.4"/>
+    <field name="orientation">Portrait</field>
+    <field name="margin_top">0</field>
+    <field name="margin_bottom">0</field>
+    <field name="margin_left">0</field>
+    <field name="margin_right">0</field>
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">0</field>
+    <field name="dpi">90</field>
+  </record>
+
+  <report
+    id="action_report_product_labels"
+    model="product.product"
+    string="Product Labels"
+    report_type="qweb-pdf"
+    name="jaysamuebles_labels.report_product_labels_template"
+    file="jaysamuebles_labels.report_product_labels_template"
+    print_report_name="'labels'"
+    paperformat="jaysamuebles_labels.paperformat_product_labels"
+  />
+
+  <record id="action_report_product_labels" model="ir.actions.report">
+    <field name="paperformat_id" ref="paperformat_product_labels"/>
+  </record>
+</odoo>

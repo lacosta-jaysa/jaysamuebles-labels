@@ -1,0 +1,40 @@
+{
+    'name': 'JaysaMuebles Labels',
+    'version': '18.0.1.1.0',
+    'category': 'Inventory',
+    'summary': 'Generate PDF labels from inventory products',
+    'description': 'Small module to print product labels (PDF) from inventory without altering stock flows.',
+    'author': 'JaysaMuebles',
+    'depends': ['base', 'product', 'stock', 'web'],
+    'data': [
+        'data/ir_model_data.xml',
+        'data/menu_jaysa_menu.xml',
+        'security/ir.model.access.csv',
+        'views/label_wizard_views.xml',
+        'views/labels_report_views.xml',
+        'views/label_preview_wizard_views.xml',
+        'reports/report_product_labels.xml',
+        'reports/label_templates.xml',
+        'data/label_sheet_data.xml',
+        'data/fix_avery_dimensions.xml',
+        'views/label_sheet_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'icon': '/web/static/src/img/placeholder.png',
+    'assets': {
+        'web.assets_backend': [
+            'jaysamuebles_labels/static/src/css/fonts.css',
+        ],
+        'web.report_assets_common': [
+            'jaysamuebles_labels/static/src/css/fonts.css',
+        ],
+    },
+    'test': [
+        'tests/test_label_wizard.py',
+        'tests/test_label_report.py',
+        'tests/test_label_sheet.py',
+        'tests/test_label_preview_wizard.py',
+        'tests/test_controllers.py',
+    ],
+}

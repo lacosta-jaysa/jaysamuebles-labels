@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id,perm_read,perm_write,perm_create,perm_unlink
+access_product_label_wizard,access_product_label_wizard,model_product_label_wizard,,1,1,1,1
+access_jaysamuebles_labels_report,access_jaysamuebles_labels_report,model_jaysamuebles_labels_report,,1,1,1,1
+access_jaysamuebles_labels_sheet,access_jaysamuebles_labels_sheet,model_jaysamuebles_labels_sheet,,1,1,1,1
+access_jaysamuebles_labels_preview_wizard,access_jaysamuebles_labels_preview_wizard,model_jaysamuebles_labels_preview_wizard,,1,1,1,1
+access_jaysamuebles_labels_sheet_word,access_jaysamuebles_labels_sheet_word,model_jaysamuebles_labels_sheet_word,,1,1,1,1

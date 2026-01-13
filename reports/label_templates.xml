@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="report_product_labels_template">
+    <t t-call="web.html_container">
+      <t t-call-assets="web.report_assets_common" t-js="false"/>
+      <t t-call-assets="web.report_assets_pdf" t-js="false"/>
+      <style type="text/css">
+        @page { margin: 0; }
+        html, body { margin: 0; padding: 0; }
+        .o_report_layout, .o_report_layout > div { margin: 0; padding: 0; }
+        table { margin: 0; padding: 0; }
+      </style>
+      <!-- Get sheet_id from context parameters, fallback to default -->
+      <t t-set="sheet_id" t-value="env.context.get('sheet_id', 0)"/>
+      <t t-set="sheet_from_ctx" t-value="env['jaysamuebles.labels.sheet'].browse(sheet_id).exists() if sheet_id else env['jaysamuebles.labels.sheet']"/>
+      <t t-set="default_sheet" t-value="env.ref('jaysamuebles_labels.label_sheet_avery_5434', raise_if_not_found=False)"/>
+      <t t-set="sheet" t-value="(sheet_from_ctx if sheet_id else False) or default_sheet or env['jaysamuebles.labels.sheet'].search([], limit=1)"/>
+      <!-- Filter out deleted products -->
+      <t t-set="valid_docs" t-value="docs.filtered(lambda p: p.exists())"/>
+      <t t-set="cols" t-value="sheet.columns or 1"/>
+      <t t-set="rows" t-value="sheet.rows or 1"/>
+      <t t-set="labels_per_page" t-value="cols * rows"/>
+      <t t-set="gap_x" t-value="sheet._get_effective_gap_x()"/>
+      <t t-set="gap_y" t-value="sheet._get_effective_gap_y()"/>
+      <t t-set="page_w" t-value="int(round(sheet.page_width or 0.0))"/>
+      <t t-set="page_h" t-value="int(round(sheet.page_height or 0.0))"/>
+      <t t-set="font_name" t-value="sheet.font_name or 'Eurostile'"/>
+      <t t-set="eurostile_url" t-value="sheet._get_eurostile_data_url() if font_name == 'Eurostile' else ''"/>
+      <t t-set="page_count" t-value="(len(valid_docs) + labels_per_page - 1) // labels_per_page if labels_per_page else 1"/>
+      <main>
+        <t t-foreach="range(page_count)" t-as="page_no">
+          <div t-attf-style="width:#{page_w}mm; height:#{page_h}mm; margin:0; padding:0; box-sizing:border-box; font-family:&quot;#{font_name}&quot;, sans-serif; page-break-after:always;">
+            <style t-if="eurostile_url" type="text/css">
+              @font-face { font-family: 'Eurostile'; src: url('<t t-esc="eurostile_url"/>') format('truetype'); font-weight: normal; font-style: normal; }
+              @font-face { font-family: 'Eurostile'; src: url('<t t-esc="eurostile_url"/>') format('truetype'); font-weight: bold; font-style: normal; }
+            </style>
+            <div t-attf-style="width:100%; height:100%; padding:#{sheet.margin_top or 0.0}mm #{(sheet.margin_right if sheet.margin_right is not None else (sheet.margin_left or 0.0))}mm #{(sheet.margin_bottom if sheet.margin_bottom is not None else (sheet.margin_top or 0.0))}mm #{sheet.margin_left or 0.0}mm; box-sizing:border-box; display:flex; justify-content:center; align-items:center;">
+            <table t-attf-style="border-collapse:separate; border-spacing:#{gap_x or 0.0}mm #{gap_y or 0.0}mm;">
+              <tbody>
+                <t t-foreach="range(rows)" t-as="r">
+                  <tr>
+                    <t t-foreach="range(cols)" t-as="c">
+                      <t t-set="idx" t-value="page_no * labels_per_page + r * cols + c"/>
+                      <t t-set="p" t-value="valid_docs[idx] if idx &lt; len(valid_docs) else False"/>
+                      <td t-attf-style="width:#{sheet.label_width or 0.0}mm; height:#{sheet.label_height or 0.0}mm; padding:0; vertical-align:top;">
+                        <div t-attf-style="width:#{sheet.label_width or 0.0}mm; height:#{sheet.label_height or 0.0}mm; padding:#{sheet.padding or 0.0}mm; overflow:hidden; text-align:#{sheet.text_align}; box-sizing:border-box;">
+                          <t t-if="p">
+                            <!-- Product Name (Title) -->
+                            <t t-set="title_name" t-value="sheet._get_filtered_product_name(p)"/>
+                            <div t-attf-style="font-size:#{sheet.font_size_title or 14}px; font-weight:normal; margin-bottom:#{sheet.spacing_after_title or 0.0}mm; line-height:1.2; overflow:hidden; white-space:normal;" t-esc="title_name or p.display_name"/>
+                            <!-- Reference -->
+                            <div t-attf-style="font-size:#{sheet.font_size_reference or 10}px; font-weight:normal; margin-bottom:#{sheet.spacing_after_reference or 0.0}mm;">
+                                <t t-esc="p.default_code or ''"/>
+                            </div>
+
+                            <!-- Price Section -->
+                            <t t-if="sheet.show_price">
+                                <div t-attf-style="font-size:#{sheet.font_size_price or 16}px; font-weight:bold; margin:0 0 #{sheet.spacing_after_price or 0.0}mm 0; display:block; padding:0 5px; line-height:1;">
+                                    <span style="white-space: nowrap;"><t t-esc="sheet.price_prefix"/><t t-esc="p.list_price" t-options='{"widget": "float", "precision": 0}'/></span>
+                                </div>
+                                <div t-if="sheet.extra_text" t-attf-style="font-size:#{sheet.font_size_extra or sheet.font_size_reference or 10}px; font-weight:normal; margin:0 0 #{sheet.spacing_after_extra or 0.0}mm 0; line-height:1;">
+                                    <t t-esc="sheet.extra_text"/>
+                                </div>
+                            </t>
+
+                            <!-- Barcode -->
+                            <t t-if="sheet.show_barcode">
+                                <p t-attf-style="font-size:#{sheet.font_size_barcode or 10}px; margin:0 0 #{sheet.spacing_after_barcode or 0.0}mm 0;"><strong>Barcode:</strong> <t t-esc="p.barcode or ''"/></p>
+                            </t>
+
+                            <!-- Quantity on hand -->
+                            <t t-if="sheet.show_qty">
+                                <p t-attf-style="font-size:#{sheet.font_size_qty or 10}px; margin:0 0 #{sheet.spacing_after_qty or 0.0}mm 0;"><strong>Qty:</strong> <t t-esc="p.qty_available" t-options='{"widget": "float", "precision": 0}'/></p>
+                            </t>
+                          </t>
+                        </div>
+                      </td>
+                    </t>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </t>
+      </main>
+    </t>
+  </template>
+</odoo>

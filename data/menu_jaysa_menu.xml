@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Create root menu and settings menu reliably as module data -->
+  <menuitem id="menu_jaysamuebles_root" name="Jaysa Labels" sequence="99"/>
+
+  <record id="action_jaysamuebles_labels_sheet" model="ir.actions.act_window">
+    <field name="name">PDF Settings</field>
+    <field name="res_model">jaysamuebles.labels.sheet</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- ordering under root: Generated PDFs (10), New PDF (20), Print Labels (30), Configuration (40) -->
+  <menuitem id="menu_jaysamuebles_config" name="Configuration" parent="menu_jaysamuebles_root" sequence="40"/>
+
+  <!-- Add a PDF Settings menu pointing to the same action (you can change action if you have a dedicated PDF settings action) -->
+  <menuitem id="menu_pdf_settings" name="PDF Settings" parent="menu_jaysamuebles_config" action="action_jaysamuebles_labels_sheet" sequence="10"/>
+
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="0">
+    <!-- Force update Avery 5434 to real measurements: 4" x 6" (101.6mm x 152.4mm) -->
+    <record id="label_sheet_avery_5434" model="jaysamuebles.labels.sheet">
+      <field name="page_width">101.6</field>
+      <field name="page_height">152.4</field>
+      <field name="columns">2</field>
+      <field name="rows">5</field>
+      <field name="label_width">38.1</field>
+      <field name="label_height">25.4</field>
+      <field name="margin_top">12.7</field>
+      <field name="margin_left">11.94</field>
+      <field name="margin_right">11.94</field>
+      <field name="margin_bottom">0</field>
+      <field name="gap_x">-1</field>
+      <field name="gap_y">-1</field>
+      <field name="padding">1.5</field>
+      <field name="font_name">Eurostile</field>
+      <field name="font_bold_title" eval="True"/>
+    </record>
+  </data>
+</odoo>
